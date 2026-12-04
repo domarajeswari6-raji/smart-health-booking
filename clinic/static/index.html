@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Health Appointment Booking</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>🩺 Smart Health Booking</h1>
+    <div id="userBox" class="userbox hidden">
+      <span id="userLabel"></span>
+      <button id="logoutBtn" class="btn ghost">Log out</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ AUTH ============ -->
+    <section id="authView" class="card auth hidden">
+      <div class="tabs">
+        <button class="tab active" data-auth="login">Log in</button>
+        <button class="tab" data-auth="register">Register (patient)</button>
+      </div>
+      <form id="loginForm" class="form">
+        <label>Email <input type="email" name="email" required autocomplete="username"></label>
+        <label>Password <input type="password" name="password" required autocomplete="current-password"></label>
+        <button class="btn primary" type="submit">Log in</button>
+        <p class="hint">Demo accounts: <code>patient@example.com / Patient@123</code>,
+          <code>dr.rao@clinic.com / Doctor@123</code>, <code>admin@clinic.com / Admin@123</code></p>
+      </form>
+      <form id="registerForm" class="form hidden">
+        <label>Full name <input name="name" required maxlength="100"></label>
+        <label>Email <input type="email" name="email" required></label>
+        <label>Mobile (for SMS reminders) <input name="phone" placeholder="+919876543210"></label>
+        <label>Password (min 6 chars) <input type="password" name="password" required minlength="6" autocomplete="new-password"></label>
+        <button class="btn primary" type="submit">Create account</button>
+      </form>
+    </section>
+
+    <!-- ============ APP ============ -->
+    <section id="appView" class="hidden">
+      <nav class="tabs main-tabs" id="mainTabs"></nav>
+
+      <!-- Calendar -->
+      <div id="panel-calendar" class="panel">
+        <div class="card toolbar">
+          <div id="doctorPicker" class="hidden">
+            <label>Doctor <select id="doctorSelect"></select></label>
+          </div>
+          <div class="nav-group">
+            <button class="btn" id="prevBtn" aria-label="Previous">‹</button>
+            <button class="btn" id="todayBtn">Today</button>
+            <button class="btn" id="nextBtn" aria-label="Next">›</button>
+          </div>
+          <h2 id="calTitle"></h2>
+          <div class="seg" id="viewToggle">
+            <button data-view="day">Day</button>
+            <button data-view="week" class="active">Week</button>
+            <button data-view="month">Month</button>
+          </div>
+        </div>
+        <div class="legend" id="legend"></div>
+        <div id="calendar" class="card calendar"></div>
+      </div>
+
+      <!-- Appointments list -->
+      <div id="panel-appointments" class="panel hidden">
+        <div class="card" id="apptList"></div>
+      </div>
+
+      <!-- Availability (doctor / admin) -->
+      <div id="panel-availability" class="panel hidden">
+        <div class="card">
+          <h2>Working hours</h2>
+          <p class="hint">Slots are generated every 30 minutes inside these windows. Existing appointments are never removed.</p>
+          <div id="availDoctorPicker" class="hidden"><label>Doctor <select id="availDoctorSelect"></select></label></div>
+          <div id="availRules"></div>
+          <div class="row">
+            <button class="btn" id="addRuleBtn">+ Add window</button>
+            <button class="btn primary" id="saveAvailBtn">Save working hours</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Admin -->
+      <div id="panel-admin" class="panel hidden">
+        <div class="card">
+          <h2>Add a doctor</h2>
+          <form id="doctorForm" class="form inline">
+            <input name="name" placeholder="Full name" required>
+            <input name="specialty" placeholder="Specialty">
+            <input type="email" name="email" placeholder="Email" required>
+            <input name="phone" placeholder="Phone (optional)">
+            <input type="password" name="password" placeholder="Temporary password" required minlength="6">
+            <button class="btn primary" type="submit">Add doctor</button>
+          </form>
+        </div>
+        <div class="card"><h2>Cancellation audit log</h2><div id="adminLogs"></div></div>
+        <div class="card"><h2>Reminders sent (SMS / email)</h2><div id="adminNotifs"></div></div>
+        <div class="card"><h2>Users</h2><div id="adminUsers"></div></div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="dlg">
+    <div id="dlgBody"></div>
+    <div class="actions" id="dlgActions"></div>
+  </dialog>
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
